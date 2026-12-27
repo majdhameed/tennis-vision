@@ -1,0 +1,71 @@
+"""Display frames and draw annotations on them."""
+
+import numpy as np
+
+Color = tuple[int, int, int]
+
+
+def show_frame(frame: np.ndarray, title: str | None = None) -> None:
+    """Display a single frame with Matplotlib, in its true colors.
+
+    Args:
+        frame: Array of shape (height, width, 3), dtype uint8, in BGR order.
+        title: Optional text shown above the image.
+
+    Concepts to understand:
+        - Which channel order Matplotlib expects
+        - Image coordinates: where the origin is and which way y increases
+    """
+    # TODO (Task 1.3): Implement this function.
+    raise NotImplementedError
+
+
+def draw_box(
+    frame: np.ndarray,
+    top_left: tuple[int, int],
+    bottom_right: tuple[int, int],
+    label: str | None = None,
+    color: Color = (0, 255, 0),
+) -> np.ndarray:
+    """Draw a rectangle, with an optional text label, on a copy of a frame.
+
+    Args:
+        frame: Array of shape (height, width, 3), dtype uint8, in BGR order.
+        top_left: (x, y) pixel coordinates of the top-left corner.
+        bottom_right: (x, y) pixel coordinates of the bottom-right corner.
+        label: Optional text drawn next to the box.
+        color: BGR color of the box and label.
+
+    Returns:
+        An annotated copy. The input frame must be left unchanged.
+
+    Concepts to understand:
+        - (x, y) points versus [row, column] array indexing
+        - In-place mutation of arrays
+    """
+    # TODO (Task 1.5): Implement this function.
+    raise NotImplementedError
+
+
+def draw_marker(
+    frame: np.ndarray,
+    center: tuple[int, int],
+    radius: int = 5,
+    color: Color = (0, 255, 255),
+) -> np.ndarray:
+    """Draw a circle on a copy of a frame, e.g. to mark the ball.
+
+    Args:
+        frame: Array of shape (height, width, 3), dtype uint8, in BGR order.
+        center: (x, y) pixel coordinates of the circle's center.
+        radius: Radius in pixels.
+        color: BGR color of the circle.
+
+    Returns:
+        An annotated copy. The input frame must be left unchanged.
+
+    Concepts to understand:
+        - The same coordinate and mutation concepts as draw_box
+    """
+    # TODO (Task 1.5): Implement this function.
+    raise NotImplementedError

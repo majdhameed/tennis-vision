@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Data, weights and generated files (keep the empty folders)
+data/raw/*
+data/processed/*
+data/annotations/*
+models/*
+outputs/*
+!**/.gitkeep
+
+# Videos and weights anywhere else, except tiny synthetic test clips
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.pt
+*.pth
+*.onnx
+!tests/fixtures/*.mp4
+
+# Local settings
+.DS_Store
+.env
+.vscode/
+.claude/settings.local.json
