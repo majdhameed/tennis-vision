@@ -17,7 +17,6 @@ def bgr_to_rgb(frame: np.ndarray) -> np.ndarray:
         - Why channel order is a convention that the array cannot tell you
         - NumPy views versus copies, and what negative strides mean
     """
-    # TODO (Task 1.3): Implement this function.
     return frame[:, :, ::-1]
 
 

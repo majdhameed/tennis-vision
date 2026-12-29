@@ -19,10 +19,9 @@ def show_frame(frame: np.ndarray, title: str | None = None) -> None:
         - Which channel order Matplotlib expects
         - Image coordinates: where the origin is and which way y increases
     """
-    # TODO (Task 1.3): Implement this function.
     frame_rgb = bgr_to_rgb(frame)
 
-    plt.imshow(frame_rgb)
+    plt.imshow(frame_rgb).copy()
     plt.axis("off")  # Hides pixel coordinate axes
     plt.title(title)
     plt.show()
