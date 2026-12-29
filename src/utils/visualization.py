@@ -20,8 +20,7 @@ def show_frame(frame: np.ndarray, title: str | None = None) -> None:
         - Image coordinates: where the origin is and which way y increases
     """
     frame_rgb = bgr_to_rgb(frame)
-
-    plt.imshow(frame_rgb).copy()
+    plt.imshow(frame_rgb)
     plt.axis("off")  # Hides pixel coordinate axes
     plt.title(title)
     plt.show()
