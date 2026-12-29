@@ -57,7 +57,7 @@ def test_frames_change_over_time() -> None:
     assert not np.array_equal(first, second)
 
 
-@pytest.mark.parametrize(("max_frames", "expected"), [(0, 0), (5, 5), (1000, 60)])
+@pytest.mark.parametrize(("max_frames", "expected"), [(0, 0), (5, 5), (60, 60), (1000, 60)])
 def test_max_frames(max_frames: int, expected: int) -> None:
     assert sum(1 for _ in iter_frames(SAMPLE_VIDEO, max_frames)) == expected
 
