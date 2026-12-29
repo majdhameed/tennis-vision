@@ -18,7 +18,7 @@ def bgr_to_rgb(frame: np.ndarray) -> np.ndarray:
         - NumPy views versus copies, and what negative strides mean
     """
     # TODO (Task 1.3): Implement this function.
-    raise NotImplementedError
+    return frame[:, :, ::-1]
 
 
 def frame_to_tensor(frame: np.ndarray) -> torch.Tensor:

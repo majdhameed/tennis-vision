@@ -1,6 +1,9 @@
 """Display frames and draw annotations on them."""
 
+import matplotlib.pyplot as plt
 import numpy as np
+
+from src.video.transforms import bgr_to_rgb
 
 Color = tuple[int, int, int]
 
@@ -17,7 +20,12 @@ def show_frame(frame: np.ndarray, title: str | None = None) -> None:
         - Image coordinates: where the origin is and which way y increases
     """
     # TODO (Task 1.3): Implement this function.
-    raise NotImplementedError
+    frame_rgb = bgr_to_rgb(frame)
+
+    plt.imshow(frame_rgb)
+    plt.axis("off")  # Hides pixel coordinate axes
+    plt.title(title)
+    plt.show()
 
 
 def draw_box(

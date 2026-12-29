@@ -1,12 +1,12 @@
 # Roadmap
 
-Current task: **1.3**. Check a box only when its acceptance criteria are met.
+Current task: **1.4**. Check a box only when its acceptance criteria are met.
 
 ## Phase 1: Video processing fundamentals
 
 - [x] 1.1 Read video metadata: `read_metadata`, `VideoMetadata.duration_seconds`
 - [x] 1.2 Iterate through frames with a memory-efficient generator: `iter_frames`
-- [ ] 1.3 Convert BGR to RGB and display frames: `bgr_to_rgb`, `show_frame`
+- [x] 1.3 Convert BGR to RGB and display frames: `bgr_to_rgb`, `show_frame`
 - [ ] 1.4 Convert frames to PyTorch tensors and explain each dimension: `frame_to_tensor`
 - [ ] 1.5 Draw annotations: `draw_box`, `draw_marker`
 - [ ] 1.6 Export a video: `write_video`
