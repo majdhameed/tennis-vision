@@ -3,6 +3,7 @@
 from collections.abc import Iterable
 from pathlib import Path
 
+import cv2
 import numpy as np
 
 
@@ -32,4 +33,14 @@ def write_video(frames: Iterable[np.ndarray], output_path: Path, fps: float) -> 
         - Why the file may be unreadable if the writer is never released
     """
     # TODO (Task 1.6): Implement this function.
-    raise NotImplementedError
+    fourcc = cv2.VideoWriter_fourcc(*"mp4v")
+
+    writer = cv2.VideoWriter(output_path , fourcc, fps, (frames[0].shape[1], frames[0].shape[0]))	
+
+    if not writer.isOpened():
+        raise ValueError("error opening file")
+
+    for frame in frames:
+        writer.write(frame)
+
+    writer.release()
