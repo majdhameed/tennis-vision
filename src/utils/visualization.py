@@ -1,5 +1,6 @@
 """Display frames and draw annotations on them."""
 
+import cv2
 import matplotlib.pyplot as plt
 import numpy as np
 
@@ -49,8 +50,12 @@ def draw_box(
         - (x, y) points versus [row, column] array indexing
         - In-place mutation of arrays
     """
-    # TODO (Task 1.5): Implement this function.
-    raise NotImplementedError
+    image = frame.copy()
+
+    cv2.rectangle(img=image, pt1=top_left, pt2=bottom_right, color=color, thickness=2)
+    if label:
+        cv2.putText(image, label, bottom_right, cv2.FONT_HERSHEY_SIMPLEX, 1, color, 2)
+    return image
 
 
 def draw_marker(
@@ -73,5 +78,8 @@ def draw_marker(
     Concepts to understand:
         - The same coordinate and mutation concepts as draw_box
     """
-    # TODO (Task 1.5): Implement this function.
-    raise NotImplementedError
+    image = frame.copy()
+
+    cv2.circle(img=image, center=center, radius=radius, color=color, thickness=2)
+
+    return image
