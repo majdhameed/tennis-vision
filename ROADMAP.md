@@ -1,6 +1,6 @@
 # Roadmap
 
-Current task: **none, 2.1 complete**. Check a box only when its acceptance criteria are met.
+Current task: **none, 2.2 complete**. Check a box only when its acceptance criteria are met.
 
 ## Phase 1: Video processing fundamentals
 
@@ -15,7 +15,7 @@ Current task: **none, 2.1 complete**. Check a box only when its acceptance crite
 ## Phase 2: Ball detection
 
 - [x] 2.1 Understand heatmap regression and build training targets: `make_heatmap`
-- [ ] Collect and annotate ball training data
+- [x] 2.2 Read ball labels from the RacketVision dataset: `read_ball_labels`
 - [ ] Implement a simple CNN baseline from scratch
 - [ ] Understand convolution, padding, stride, pooling, activations and losses
 - [ ] Investigate TrackNet and multi-frame inputs
