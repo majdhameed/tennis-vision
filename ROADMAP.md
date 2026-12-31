@@ -1,6 +1,6 @@
 # Roadmap
 
-Current task: **none, Phase 1 complete**. Check a box only when its acceptance criteria are met.
+Current task: **none, 2.1 complete**. Check a box only when its acceptance criteria are met.
 
 ## Phase 1: Video processing fundamentals
 
@@ -14,7 +14,7 @@ Current task: **none, Phase 1 complete**. Check a box only when its acceptance c
 
 ## Phase 2: Ball detection
 
-- [ ] Understand object detection and heatmap regression
+- [x] 2.1 Understand heatmap regression and build training targets: `make_heatmap`
 - [ ] Collect and annotate ball training data
 - [ ] Implement a simple CNN baseline from scratch
 - [ ] Understand convolution, padding, stride, pooling, activations and losses
