@@ -32,19 +32,31 @@ def write_video(frames: Iterable[np.ndarray], output_path: Path, fps: float) -> 
         - Why a writer can fail without raising an exception
         - Why the file may be unreadable if the writer is never released
     """
-    # TODO (Task 1.6): Implement this function.
     writer = None
     count = 0
+
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+
+    if output_path.is_dir():
+        raise OSError("Output path must be a file.")
+
     try: 
         for frame in frames:
             if writer is None:
                 four_cc = cv2.VideoWriter_fourcc(*"mp4v")
-                height, width = frame.shape[1], frame.shape[0]
-                writer = cv2.VideoWriter(str(output_path), four_cc, fps, (height, width))
+                width, height = frame.shape[1], frame.shape[0]
+                writer = cv2.VideoWriter(str(output_path), four_cc, fps, (width, height))
+                if not writer.isOpened():
+                    raise OSError("Failed to open video writer for the output file.")
+            f_width, f_height = frame.shape[1], frame.shape[0]
+            if f_width != width or f_height != height:
+                raise ValueError("All frames must have the same dimensions.")
             writer.write(frame)
             count += 1
     finally:
         if writer is not None:
             writer.release()
 
+    if count == 0:
+        raise ValueError("No frames were provided.")
     return count
