@@ -8,9 +8,13 @@ Usage:
 import argparse
 from dataclasses import dataclass
 from pathlib import Path
+from collections.abc import Iterable, Iterator
 
-from src.video.reader import read_metadata
-
+import numpy as np
+import cv2
+from src.video.reader import read_metadata, iter_frames
+from src.video.writer import write_video
+import time
 
 @dataclass(frozen=True)
 class ProcessingStats:
@@ -18,6 +22,22 @@ class ProcessingStats:
 
     frames_processed: int
     elapsed_seconds: float
+
+
+def annotate_frames(frames: Iterable[np.ndarray]) -> Iterator[np.ndarray]:
+    """Yield each frame with its frame number drawn on it."""
+    for i, frame in enumerate(frames):
+        annotated_frame = frame.copy()
+        cv2.putText(
+            annotated_frame,
+            str(i),
+            (10, 30),
+            cv2.FONT_HERSHEY_SIMPLEX,
+            1,
+            (0, 255, 0),
+            2,
+        )
+        yield annotated_frame
 
 
 def process_video(
@@ -41,8 +61,15 @@ def process_video(
         - Which clock is appropriate for measuring elapsed time
         - Processing FPS versus the video's own playback FPS
     """
-    # TODO (Task 1.7): Implement this function.
-    raise NotImplementedError
+    fps = read_metadata(input_path).fps
+
+    frames = iter_frames(input_path, max_frames)
+    annotated_frames = annotate_frames(frames)
+    start_time = time.perf_counter()
+    frames_processed = write_video(annotated_frames, output_path, fps)
+    elapsed_seconds = time.perf_counter() - start_time
+    
+    return ProcessingStats(frames_processed=frames_processed, elapsed_seconds=elapsed_seconds)
 
 
 def print_info(video_path: Path) -> None:
